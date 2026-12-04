@@ -92,7 +92,18 @@ section.work{border-top:1px solid var(--line);padding:112px 0}
 footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}
 footer p{margin:0}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal.visible{opacity:1;transform:translateY(0)}.portfolio-art{background:linear-gradient(135deg,#d9dfd2,#ece9dd)}
+.site-preview{position:absolute;inset:16px;border:1px solid #1718171c;border-radius:5px;background:#f5f4ef;box-shadow:0 14px 34px #17181718;overflow:hidden}
+.site-preview-top{height:22px;display:flex;align-items:center;gap:5px;padding:0 9px;border-bottom:1px solid var(--line)}
+.site-preview-dot{width:5px;height:5px;border-radius:50%;background:#c96e50}
+.site-preview-dot:nth-child(2){background:#d5f266}.site-preview-dot:nth-child(3){background:#8ab7be}
+.site-preview-content{height:calc(100% - 22px);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:6%;padding:7%}
+.preview-initials{font-size:9px;font-weight:800;letter-spacing:-.05em}
+.preview-note{font-size:7px;letter-spacing:.14em;color:var(--muted);margin:10px 0 7px}
+.preview-headline{font:600 clamp(16px,2.5vw,30px)/.9 Manrope,sans-serif;letter-spacing:-.08em;margin:0}
+.preview-caption{font-size:8px;color:var(--muted);margin-top:12px}
+.preview-photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 10px 22px #17181720}
+
 @media(max-width:760px){
  .page{width:calc(100% - 36px)}
  .nav-links{gap:14px;font-size:12px}
@@ -141,7 +152,7 @@ footer p{margin:0}
       <a class="nav-link" href="#skills">Skills</a>
       <a class="nav-link" href="#contact">Contact</a>
     </div>
-    <a class="talk-button" href="mailto:hello@yourname.com">Let’s talk ↗</a>
+    <a class="talk-button" href="mailto:heraldsobrevilla41@gmail.com">Let’s talk ↗</a>
   </nav>
 </header>
 
@@ -183,7 +194,20 @@ footer p{margin:0}
         <div class="project-art art-four" role="img" aria-label="Sunlit creative studio workspace with a desk and chair"><img class="project-photo" src="form-function.jpg" alt="" loading="lazy"><span class="project-label">Brand site</span></div>
         <div class="project-meta"><div><h3>Form & Function</h3><p>A small studio, with a big point of view · HTML, CSS</p></div><span class="project-arrow">↗</span></div>
       </a>
-    </div>
+          <a class="project-card reveal" href="https://github.com/ImRalds/herald-carcueva-portfolio" target="_blank" rel="noreferrer">
+        <div class="project-art portfolio-art" role="img" aria-label="Preview of Herald Carcueva Sobrevilla’s portfolio website">
+          <div class="site-preview">
+            <div class="site-preview-top"><span class="site-preview-dot"></span><span class="site-preview-dot"></span><span class="site-preview-dot"></span></div>
+            <div class="site-preview-content">
+              <div><span class="preview-initials">HCS.</span><p class="preview-note">PORTFOLIO · 2026</p><p class="preview-headline">Building<br>for people.</p><p class="preview-caption">Developer · Creative technologist</p></div>
+              <img class="preview-photo" src="profile.png" alt="">
+            </div>
+          </div>
+          <span class="project-label">Portfolio website</span>
+        </div>
+        <div class="project-meta"><div><h3>My Portfolio</h3><p>Personal site · HTML, CSS &amp; JavaScript</p></div><span class="project-arrow">↗</span></div>
+      </a>
+</div>
   </section>
 
   <section class="skills" id="skills">
