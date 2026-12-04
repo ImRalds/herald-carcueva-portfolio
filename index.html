@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<meta name="description" content="HERALD CARCUEVA SOBREVILLA — developer creating thoughtful digital experiences.">
+<title>HERALD CARCUEVA SOBREVILLA — Developer & Creative Technologist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f4ef;--ink:#171817;--muted:#74756f;--line:#deded7;--lime:#d5f266;--accent:#c96e50}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.page{width:min(1240px,calc(100% - 56px));margin:auto}
+header{position:sticky;top:0;z-index:5;border-bottom:1px solid #deded7cc;background:#f5f4efe8;backdrop-filter:blur(14px)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:19px;font-weight:800;letter-spacing:-.07em}
+.logo span{color:var(--muted)}
+.nav-links{display:flex;gap:36px;font-size:14px}
+.nav-link{position:relative}
+.nav-link:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--ink);transition:right .25s}
+.nav-link:hover:after,.nav-link:focus-visible:after{right:0}
+.talk-button{border:1px solid var(--ink);border-radius:999px;padding:10px 16px;font-size:14px;transition:.2s}
+.talk-button:hover{background:var(--ink);color:var(--paper)}
+.hero{min-height:min(790px,calc(100svh - 76px));position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center}
+.hero-copy{position:relative;z-index:2;padding:64px 0}
+.availability{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin:0 0 28px}
+.status{width:10px;height:10px;border-radius:50%;background:#91aa36;box-shadow:0 0 0 5px #d5f26666}
+h1{font:600 clamp(70px,10vw,154px)/.83 Manrope,sans-serif;letter-spacing:-.09em;margin:0}
+.outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.accent{color:var(--accent)}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;max-width:540px;margin-top:36px}
+.hero-bottom p{max-width:340px;color:var(--muted);font-size:16px;line-height:1.8;margin:0}
+.explore{display:flex;align-items:center;gap:12px;font-size:14px;white-space:nowrap}
+.explore span{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.explore:hover span{background:var(--lime)}
+.profile-photo{position:absolute;width:76%;height:76%;left:12%;top:12%;border:8px solid var(--paper);border-radius:50%;object-fit:cover;object-position:center 28%;box-shadow:0 24px 70px #17181726}.hero-art{position:absolute;z-index:1;width:min(44vw,540px);aspect-ratio:1;right:2%;top:50%;transform:translate3d(0,-46%,0);pointer-events:none}
+.orbit{position:absolute;inset:8%;border:1px solid #17181730;border-radius:50%;transform:rotate(-23deg) scaleY(.65)}
+.orbit.two{inset:18% 1%;transform:rotate(31deg) scaleY(.72)}
+.orb{position:absolute;border-radius:50%}
+.orb-main{width:58%;aspect-ratio:1;left:22%;top:20%;background:radial-gradient(circle at 30% 27%,#fff7d6 0 4%,#e3aa76 18%,#e46f52 46%,#a63b35 72%,#532c34);box-shadow:inset -24px -20px 42px #301c3038,0 30px 80px #8f50322a}
+.orb-small{width:18%;aspect-ratio:1;left:9%;top:49%;background:radial-gradient(circle at 30% 30%,#f4ffb3,#d5f266 52%,#9eb843)}
+.orb-blue{width:12%;aspect-ratio:1;right:14%;top:27%;background:radial-gradient(circle at 30% 30%,#d9ebf0,#8ab7be 56%,#557b83)}
+.art-label{position:absolute;right:3%;bottom:17%;font-size:11px;letter-spacing:.16em;text-transform:uppercase;writing-mode:vertical-rl;color:#66675f}
+.scroll-note{position:absolute;right:0;bottom:28px;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+section.work{border-top:1px solid var(--line);padding:112px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:56px}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--muted);margin:0 0 20px}
+.section-title{font:600 clamp(46px,6vw,76px)/.98 Manrope,sans-serif;letter-spacing:-.065em;margin:0}
+.section-intro{max-width:300px;color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 24px}
+.project-card{display:block}
+.project-card:nth-child(even){margin-top:90px}
+.project-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.project-art{position:relative;aspect-ratio:1.27;overflow:hidden;border-radius:5px;isolation:isolate}
+.project-art:after{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 50%,#0000000c);z-index:-1}
+.shape{position:absolute;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover .shape{transform:translateY(-7px) rotate(3deg) scale(1.035)}
+.art-one{background:linear-gradient(145deg,#e8d8c0,#f1caa5 55%,#d89674)}
+.shape-one{width:43%;aspect-ratio:1;border-radius:50%;left:29%;top:24%;background:radial-gradient(circle at 34% 28%,#fff0c2,#ee9d5d 48%,#aa5348 78%);box-shadow:20px 30px 50px #703f2d30}
+.art-two{background:linear-gradient(145deg,#d9e1d3,#c2d0bf 55%,#a4b6a7)}
+.shape-two{width:57%;height:32%;border-radius:100% 0 100% 0;background:linear-gradient(130deg,#f6f2e8,#d2e0c0 55%,#9db59a);transform:rotate(-36deg);left:20%;top:36%}
+.art-three{background:linear-gradient(145deg,#d8a8bd,#edd7e0 55%,#eadbe3)}
+.shape-three{width:45%;aspect-ratio:1;border-radius:50%;left:29%;top:25%;background:repeating-radial-gradient(circle,#191c1a 0 2px,#d8a8bd 3px 7px,#ecd3df 8px 11px)}
+.art-four{background:linear-gradient(145deg,#e9e4d6,#d6d1c3 55%,#c3bdad)}
+.shape-four{width:43%;height:62%;left:28%;top:18%;background:linear-gradient(135deg,#eee8d7,#f4f1e8);border:1px solid #c7c1b0;transform:rotate(13deg);box-shadow:18px 24px 40px #433e3128}
+.project-label{position:absolute;left:20px;bottom:20px;border:1px solid #17181726;border-radius:999px;background:#f5f4efbf;padding:7px 12px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.project-meta{display:flex;justify-content:space-between;gap:16px;margin-top:18px}
+.project-meta h3{font:600 20px Manrope,sans-serif;letter-spacing:-.035em;margin:0}
+.project-meta p{font-size:14px;color:var(--muted);margin:6px 0 0}
+.project-arrow{font-size:20px;transition:transform .2s}
+.project-card:hover .project-arrow{transform:translate(3px,-3px)}
+.skills{background:#eeede7;border-block:1px solid var(--line);padding:112px 0}
+.skills-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.skills-title{font:600 clamp(48px,6vw,72px)/.98 Manrope,sans-serif;letter-spacing:-.065em;margin:0}
+.skills-title span{color:var(--muted)}
+.skills-copy{max-width:500px;color:var(--muted);font-size:16px;line-height:1.8;margin:32px 0}
+.skill-list{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0;list-style:none}
+.skill-list li{border:1px solid var(--line);border-radius:999px;padding:12px 17px;font-size:14px;transition:background .2s,border .2s}
+.skill-list li:hover{background:var(--lime);border-color:var(--lime)}
+.contact{padding:112px 0}
+.contact-layout{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.contact-title{font:600 clamp(60px,9vw,112px)/.9 Manrope,sans-serif;letter-spacing:-.075em;margin:0}
+.email{display:inline-block;margin-top:32px;border-bottom:1px solid #81827c;font-size:clamp(20px,3vw,28px)}
+.socials{display:flex;flex-wrap:wrap;gap:12px 24px;padding-bottom:5px;font-size:14px}
+.contact-link{border-bottom:1px solid #81827c}
+.contact-link:hover,.email:hover{color:#595b55;border-color:var(--ink)}
+footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}
+footer p{margin:0}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){
+ .page{width:calc(100% - 36px)}
+ .nav-links{gap:14px;font-size:12px}
+ .nav-links a:nth-child(2){display:none}
+ .talk-button{padding:9px 12px}
+ .hero{min-height:min(820px,calc(100svh - 64px))}
+ .hero-art{width:min(80vw,420px);right:-12%;top:65%;opacity:.82}
+ .hero-copy{padding-top:70px}
+ h1{font-size:clamp(66px,18vw,118px)}
+ .hero-bottom{align-items:flex-start;flex-direction:column}
+ .scroll-note{display:none}
+ section.work,.skills,.contact{padding:82px 0}
+ .section-head{align-items:flex-start;flex-direction:column;margin-bottom:36px}
+ .section-intro{max-width:420px}
+ .project-grid{gap:36px 14px}
+ .project-card:nth-child(even){margin-top:45px}
+ .project-meta{margin-top:13px}
+ .project-meta h3{font-size:17px}
+ .project-meta p{font-size:12px;line-height:1.5}
+ .project-label{left:10px;bottom:10px;font-size:8px;padding:6px 9px}
+ .skills-layout{grid-template-columns:1fr;gap:12px}
+ .skills-copy{margin:18px 0 26px}
+ .contact-layout{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:480px){
+ .nav-links{gap:12px}
+ .nav-links a:nth-child(3){display:none}
+ .project-grid{grid-template-columns:1fr;gap:30px}
+ .project-card:nth-child(even){margin-top:0}
+ .project-art{aspect-ratio:1.25}
+ footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="page" aria-label="Main navigation">
+    <a class="logo" href="#home" aria-label="HERALD CARCUEVA SOBREVILLA, home">HCS<span>.</span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="#home">Home</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+    <a class="talk-button" href="mailto:hello@yourname.com">Let’s talk ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero page" id="home">
+    <div class="hero-copy">
+      <p class="availability"><span class="status"></span>Available for select projects</p>
+      <h1>Building<br><span class="outline">for people</span><span class="accent">.</span></h1>
+      <div class="hero-bottom">
+        <p>Hey, I’m <strong style="color:var(--ink)">HERALD CARCUEVA SOBREVILLA</strong> — a developer shaping clear, considered digital experiences from first idea to final detail.</p>
+        <a class="explore" href="#projects">Explore my work <span>↓</span></a>
+      </div>
+    </div>
+        <div class="hero-art">
+      <img class="profile-photo" src="profile.png" alt="Portrait of HERALD CARCUEVA SOBREVILLA">
+    </div>
+    <span class="scroll-note">SCROLL TO EXPLORE&nbsp; ↓</span>
+  </section>
+
+  <section class="work page" id="projects">
+    <div class="section-head">
+      <div><p class="kicker">Selected work · 2023—26</p><h2 class="section-title">A few things<br>made with care.</h2></div>
+      <p class="section-intro">A selection of projects where useful ideas meet thoughtful design and dependable code.</p>
+    </div>
+    <div class="project-grid">
+      <a class="project-card reveal" href="https://github.com/" target="_blank" rel="noreferrer">
+        <div class="project-art art-one" role="img" aria-label="Beats by Dre headphones product design presentation"><img class="project-photo" src="product-design.jpg" alt="" loading="lazy"><span class="project-label">Product design</span></div>
+        <div class="project-meta"><div><h3>Beats by Dre</h3><p>Headphones · Product design</p></div><span class="project-arrow">↗</span></div>
+      </a>
+      <a class="project-card reveal" href="https://github.com/" target="_blank" rel="noreferrer">
+        <div class="project-art art-two" role="img" aria-label="Bright modern apartment living room"><img class="project-photo" src="web-experience.jpg" alt="" loading="lazy"><span class="project-label">Web experience</span></div>
+        <div class="project-meta"><div><h3>Openhouse</h3><p>Property search, made more human · JavaScript, CSS</p></div><span class="project-arrow">↗</span></div>
+      </a>
+      <a class="project-card reveal" href="https://github.com/" target="_blank" rel="noreferrer">
+        <div class="project-art art-three" role="img" aria-label="Financial charts and a phone calculator on a desk"><img class="project-photo" src="orbit-finance.jpg" alt="" loading="lazy"><span class="project-label">Dashboard</span></div>
+        <div class="project-meta"><div><h3>Orbit Finance</h3><p>Clarity for everyday money · Vue.js, Tailwind CSS</p></div><span class="project-arrow">↗</span></div>
+      </a>
+      <a class="project-card reveal" href="https://github.com/" target="_blank" rel="noreferrer">
+        <div class="project-art art-four" role="img" aria-label="Sunlit creative studio workspace with a desk and chair"><img class="project-photo" src="form-function.jpg" alt="" loading="lazy"><span class="project-label">Brand site</span></div>
+        <div class="project-meta"><div><h3>Form & Function</h3><p>A small studio, with a big point of view · HTML, CSS</p></div><span class="project-arrow">↗</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="page skills-layout">
+      <div class="reveal"><p class="kicker">Tools I reach for</p><h2 class="skills-title">Thoughtful<br>by design.<br><span>Built to last.</span></h2></div>
+      <div class="reveal">
+        <p class="skills-copy">From a quick prototype to a polished, responsive product, I enjoy bringing ideas to life with a curious mind and a practical toolkit.</p>
+        <ul class="skill-list" aria-label="Skills and technologies">
+          <li>HTML &amp; CSS</li><li>JavaScript</li><li>Vue.js</li><li>Tailwind CSS</li>
+          <li>Responsive UI</li><li>Accessibility</li><li>Prototyping</li><li>Git &amp; GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact page" id="contact">
+    <div class="contact-layout reveal">
+      <div>
+        <p class="kicker">Have something in mind?</p>
+        <h2 class="contact-title">Let’s make<br>it <span class="accent">matter.</span></h2>
+        <a class="email contact-link" href="mailto:heraldsobrevilla41@gmail.com">heraldsobrevilla41@gmail.com ↗</a>
+      </div>
+      <div class="socials">
+        <a class="contact-link" href="https://github.com/yourusername" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="contact-link" href="https://linkedin.com/in/yourusername" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="contact-link" href="https://www.upwork.com/freelancers/~yourprofile" target="_blank" rel="noreferrer">Upwork ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="page">
+  <p>© <span id="year">2026</span> HERALD CARCUEVA SOBREVILLA. Made with care.</p>
+  <a href="#home">Back to top ↑</a>
+</footer>
+
+<script>
+  // Small pointer and scroll parallax, disabled on mobile and for reduced-motion users.
+  const art = document.querySelector(".hero-art");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let pointerX = 0;
+  let pointerY = 0;
+  let scrollOffset = 0;
+
+  function renderParallax() {
+    art.style.transform = `translate3d(${pointerX}px, calc(-46% + ${pointerY + scrollOffset}px), 0)`;
+  }
+
+  window.addEventListener("pointermove", (event) => {
+    if (reduceMotion.matches || window.innerWidth < 760) return;
+    pointerX = (event.clientX / window.innerWidth - 0.5) * -12;
+    pointerY = (event.clientY / window.innerHeight - 0.5) * -12;
+    renderParallax();
+  }, { passive: true });
+
+  window.addEventListener("scroll", () => {
+    if (reduceMotion.matches || window.innerWidth < 760) return;
+    scrollOffset = Math.min(window.scrollY * 0.035, 36);
+    renderParallax();
+  }, { passive: true });
+
+  // Fade content in as it enters the viewport. Keep content visible if unsupported.
+  const revealItems = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("visible"));
+  }
+
+  document.querySelector("#year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+
+
+
+
+
+
