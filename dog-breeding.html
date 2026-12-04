@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Vue.js -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body class="bg-white">
+
+  <div id="app">
+
+    <!-- ========================= -->
+    <!-- NAVIGATION -->
+    <!-- ========================= -->
+
+    <nav>
+
+      <!-- Announcement -->
+      <div class="w-full min-h-15 bg-pink-300 flex justify-center items-center px-4 py-3">
+        <h1 class="text-center font-bold text-white text-sm sm:text-base lg:text-xl">
+          Where your pets would shop! With over 7,000 products to
+          choose to find something to twitch their noses!
+        </h1>
+      </div>
+
+      <!-- Logo -->
+      <div class="flex justify-center text-center px-4">
+        <h1>
+          <span class="text-5xl sm:text-7xl lg:text-8xl font-serif text-purple-700">
+            DOGS
+          </span>
+          <span class="text-xl sm:text-2xl font-bold">WITH</span>
+        </h1>
+      </div>
+
+      <div class="flex justify-center text-center px-4">
+        <h1>
+          <span class="text-xl sm:text-2xl font-bold">THE</span>
+          <span class="text-5xl sm:text-7xl lg:text-8xl font-serif text-purple-700">
+            LOVES
+          </span>
+        </h1>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="flex flex-wrap justify-center items-center px-4 py-8 sm:py-10 lg:py-15 gap-4 sm:gap-6 lg:gap-10">
+
+        <button @click="scrollToSection('home')"
+          class="text-lg sm:text-xl lg:text-2xl font-semibold text-pink-300 hover:text-purple-700 hover:border-b-2 transition">
+          Home
+        </button>
+
+        <button @click="scrollToSection('products')"
+          class="text-lg sm:text-xl lg:text-2xl font-semibold text-pink-300 hover:text-purple-700 hover:border-b-2 transition">
+          Product
+        </button>
+
+        <button @click="scrollToSection('about')"
+          class="text-lg sm:text-xl lg:text-2xl font-semibold text-pink-300 hover:text-purple-700 hover:border-b-2 transition">
+          About
+        </button>
+
+        <button @click="scrollToSection('services')"
+          class="text-lg sm:text-xl lg:text-2xl font-semibold text-pink-300 hover:text-purple-700 hover:border-b-2 transition">
+          Services
+        </button>
+
+        <button @click="scrollToSection('faq')"
+          class="text-lg sm:text-xl lg:text-2xl font-semibold text-pink-300 hover:text-purple-700 hover:border-b-2 transition">
+          FAQs
+        </button>
+
+        <button @click="scrollToSection('contact')"
+          class="text-lg sm:text-xl lg:text-2xl font-semibold text-pink-300 hover:text-purple-700 hover:border-b-2 transition">
+          Contact
+        </button>
+
+        <!-- BREEDERS NAVIGATION -->
+        <button @click="showBreedersModal = true"
+          class="text-lg sm:text-xl lg:text-2xl font-semibold text-pink-300 hover:text-purple-700 hover:border-b-2 transition">
+          Breeders
+        </button>
+
+        <!-- Terms & Conditions Navigation Link -->
+        <button @click="scrollToSection('terms')"
+          class="text-lg sm:text-xl lg:text-2xl font-semibold text-pink-300 hover:text-purple-700 hover:border-b-2 transition">
+          Terms & Conditions
+        </button>
+
+        <!-- Cart Icon -->
+        <button @click="showCartModal = true"
+          class="relative ml-2 rounded-full bg-purple-700 p-3 text-white shadow-lg transition hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400"
+          aria-label="Open cart">
+
+          <span aria-hidden="true">🛒</span>
+
+          <span v-if="cart.length > 0"
+            class="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-pink-500 px-1 text-xs font-black text-white">
+            {{ cart.reduce((total, item) => total + item.quantity, 0) }}
+          </span>
+
+        </button>
+
+      </div>
+
+    </nav>
+
+    <!-- ========================= -->
+    <!-- HERO / CAROUSEL -->
+    <!-- ========================= -->
+
+    <main id="home" class="relative flex min-h-[70vh] items-center justify-center bg-slate-950">
+
+      <section class="relative h-[65vh] min-h-[420px] w-full overflow-hidden sm:h-[72vh] lg:h-[82vh]"
+        aria-label="Dogs and The City promotional carousel">
+
+        <div class="absolute inset-0">
+
+          <img :src="slides[currentSlide].image" :alt="slides[currentSlide].alt"
+            class="h-full w-full object-cover object-center" />
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10"></div>
+
+        </div>
+
+        <div class="absolute left-4 top-4 z-20 sm:left-6 sm:top-6 lg:left-10 lg:top-8">
+
+          <div
+            class="rounded-full bg-white/90 px-4 py-2 text-xs font-black tracking-[0.2em] text-pink-600 shadow-lg backdrop-blur sm:text-sm">
+            DOGS THE CITY
+          </div>
+
+        </div>
+
+        <div class="absolute inset-x-0 bottom-16 z-20 flex justify-center px-4 sm:bottom-20">
+
+          <button @click="scrollToSection('products')"
+            class="rounded-md bg-pink-600 px-7 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-xl transition hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400 sm:px-9 sm:py-4">
+            Shop Now
+          </button>
+
+        </div>
+
+        <div
+          class="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-md bg-black/75 px-2 py-1.5 shadow-lg backdrop-blur sm:gap-2 sm:px-3">
+
+          <button @click="previous"
+            class="grid h-8 w-8 place-items-center rounded text-xl text-white hover:bg-white/15">
+            ‹
+          </button>
+
+          <button v-for="(_, index) in slides" :key="index" @click="goTo(index)"
+            class="h-2.5 w-2.5 rounded-full transition-all"
+            :class="index === currentSlide ? 'w-6 bg-white' : 'bg-white/50 hover:bg-white/80'">
+          </button>
+
+          <button @click="next" class="grid h-8 w-8 place-items-center rounded text-xl text-white hover:bg-white/15">
+            ›
+          </button>
+
+          <button @click="toggleAutoplay"
+            class="ml-1 grid h-8 w-8 place-items-center rounded text-sm text-white hover:bg-white/15">
+            {{ isPlaying ? 'Ⅱ' : '▶' }}
+          </button>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ========================= -->
+    <!-- CATEGORY BUTTONS -->
+    <!-- ========================= -->
+
+    <section id="services" class="px-4 py-12 sm:px-8 lg:px-16">
+
+      <div class="mx-auto max-w-6xl">
+
+        <h2 class="mb-8 text-center text-3xl sm:text-4xl font-bold text-purple-700">
+          SHOP BY CATEGORY
+        </h2>
+
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+
+          <button v-for="category in categories" :key="category" @click="selectCategory(category)"
+            class="rounded-xl bg-pink-100 px-4 py-4 font-bold text-purple-700 shadow-md transition hover:-translate-y-1 hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400 hover:text-white">
+            {{ category }}
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- POPULAR PRODUCTS -->
+    <!-- ========================= -->
+
+    <section id="products" class="px-4 py-12 sm:px-8 lg:px-16 bg-purple-50">
+
+      <div class="mx-auto max-w-9xl">
+
+        <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+
+          <h2 class="text-3xl sm:text-4xl font-semibold text-purple-700">
+            POPULAR PRODUCTS
+          </h2>
+
+          <p class="font-semibold text-pink-400">
+            {{ selectedCategory }}
+          </p>
+
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+          <div v-for="product in filteredProducts" :key="product.name"
+            class="overflow-hidden rounded-2xl bg-white shadow-lg transition hover:-translate-y-2 hover:shadow-2xl">
+
+            <div class="h-80 overflow-hidden bg-pink-50">
+
+              <img :src="product.image" :alt="product.name"
+                class="h-full w-full object-cover transition duration-300 hover:scale-105" />
+
+            </div>
+
+            <div class="p-5">
+
+              <p class="mb-2 text-xs font-bold uppercase tracking-wider text-pink-400">
+                {{ product.category }}
+              </p>
+
+              <h3 class="text-xl h-20 font-bold text-purple-700">
+                {{ product.name }}
+              </h3>
+
+              <p class="mt-2 text-lg font-bold text-gray-700">
+                ₱{{ product.price }}
+              </p>
+
+              <button @click="addToCart(product)"
+                class="mt-20 w-full rounded-xl bg-purple-700 px-5 py-3 font-bold text-white transition hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+                Add to Cart
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div v-if="filteredProducts.length === 0" class="mt-10 rounded-xl bg-white p-10 text-center">
+
+          <p class="font-bold text-gray-600">
+            No products available in this category.
+          </p>
+
+          <button @click="selectedCategory = 'All Products'"
+            class="mt-4 rounded-lg bg-purple-700 px-5 py-2 font-bold text-white">
+            View All Products
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- CART MODAL -->
+    <!-- ========================= -->
+
+    <div v-if="showCartModal" class="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 px-4 py-6"
+      @click.self="showCartModal = false">
+
+      <div class="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+
+        <div class="flex items-center justify-between bg-purple-700 px-5 py-4 text-white sm:px-7">
+
+          <div>
+
+            <h2 class="text-2xl font-black sm:text-3xl">
+              CART LIST
+            </h2>
+
+            <p class="mt-1 text-sm text-purple-100">
+              {{ cart.reduce((total, item) => total + item.quantity, 0) }}
+              item<span v-if="cart.reduce((total, item) => total + item.quantity, 0) !== 1">s</span>
+            </p>
+
+          </div>
+
+          <button @click="showCartModal = false"
+            class="grid h-10 w-10 place-items-center rounded-full bg-white/20 text-2xl font-bold transition hover:bg-pink-500">
+            ×
+          </button>
+
+        </div>
+
+        <div class="overflow-y-auto p-4 sm:p-6">
+
+          <div v-if="cart.length === 0" class="rounded-2xl bg-purple-50 p-8 text-center sm:p-12">
+
+            <div class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-purple-100 text-4xl">
+              🛒
+            </div>
+
+            <h3 class="mt-5 text-2xl font-bold text-purple-700">
+              Your cart is empty
+            </h3>
+
+            <p class="mt-2 text-gray-600">
+              Add some products to your cart and they will appear here.
+            </p>
+
+            <button @click="showCartModal = false; scrollToSection('products')"
+              class="mt-5 rounded-xl bg-purple-700 px-6 py-3 font-bold text-white transition hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+              Shop Products
+            </button>
+
+          </div>
+
+          <div v-else class="space-y-4">
+
+            <div v-for="(item, index) in cart" :key="item.name"
+              class="flex flex-col gap-4 rounded-2xl bg-purple-50 p-4 shadow-md sm:flex-row sm:items-center">
+
+              <img :src="item.image" :alt="item.name" class="h-28 w-full rounded-xl object-cover sm:h-24 sm:w-24" />
+
+              <div class="min-w-0 flex-1">
+
+                <h3 class="font-bold text-purple-700">
+                  {{ item.name }}
+                </h3>
+
+                <p class="mt-1 font-semibold text-gray-600">
+                  ₱{{ item.price }}
+                </p>
+
+                <div class="mt-3 flex items-center gap-2">
+
+                  <button @click="decreaseQuantity(index)"
+                    class="rounded-lg bg-white px-3 py-1 text-lg font-bold text-purple-700 shadow transition hover:bg-pink-200">
+                    −
+                  </button>
+
+                  <span class="min-w-8 text-center font-bold text-gray-700">
+                    {{ item.quantity }}
+                  </span>
+
+                  <button @click="increaseQuantity(index)"
+                    class="rounded-lg bg-white px-3 py-1 text-lg font-bold text-purple-700 shadow transition hover:bg-pink-200">
+                    +
+                  </button>
+
+                </div>
+
+              </div>
+
+              <button @click="removeFromCart(index)"
+                class="rounded-xl bg-pink-500 px-4 py-2 font-bold text-white transition hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+                Remove
+                <span aria-hidden="true">🗑️</span>
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div v-if="cart.length > 0" class="border-t bg-purple-700 p-5 text-white sm:p-6">
+
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+            <p class="text-2xl font-black">
+              Total: ₱{{ cartTotal }}
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+
+              <button @click="payNow"
+                class="rounded-xl bg-pink-500 px-5 py-3 font-bold text-white shadow-lg transition hover:bg-pink-600">
+                Pay Now
+              </button>
+
+              <button @click="clearCart"
+                class="rounded-xl bg-white px-5 py-3 font-bold text-purple-700 transition hover:bg-pink-200">
+                Clear Cart
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- DOG BREEDERS MODAL -->
+    <!-- ========================= -->
+
+    <div v-if="showBreedersModal" class="fixed inset-0 z-[95] flex items-center justify-center bg-black/60 px-4 py-6"
+      @click.self="showBreedersModal = false">
+
+      <div class="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+
+        <!-- Breeder Header -->
+
+        <div class="flex items-center justify-between bg-purple-700 px-5 py-5 text-white sm:px-8">
+
+          <div>
+
+            <h2 class="text-2xl font-black sm:text-3xl">
+              AVAILABLE DOG BREEDERS
+            </h2>
+
+            <p class="mt-1 text-sm text-purple-100">
+              Find your perfect dog from our available breeders
+            </p>
+
+          </div>
+
+          <button @click="showBreedersModal = false"
+            class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/20 text-2xl font-bold transition hover:bg-pink-500"
+            aria-label="Close breeders">
+            ×
+          </button>
+
+        </div>
+
+        <!-- Breeder List -->
+
+        <div class="overflow-y-auto p-4 sm:p-6">
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+            <div v-for="breeder in breeders" :key="breeder.name"
+              class="overflow-hidden rounded-2xl bg-purple-50 shadow-lg transition hover:-translate-y-1 hover:shadow-2xl">
+
+              <div class="h-52 overflow-hidden bg-pink-100">
+
+                <img :src="breeder.image" :alt="breeder.breed"
+                  class="h-full w-full object-cover transition duration-300 hover:scale-105" />
+
+              </div>
+
+              <div class="p-5">
+
+                <span class="inline-block rounded-full bg-pink-200 px-3 py-1 text-xs font-bold text-purple-700">
+                  {{ breeder.breed }}
+                </span>
+
+                <h3 class="mt-3 text-xl font-black text-purple-700">
+                  {{ breeder.name }}
+                </h3>
+
+                <p class="mt-2 text-sm font-semibold text-gray-600">
+                  📍 {{ breeder.location }}
+                </p>
+
+                <p class="mt-2 text-sm text-gray-600">
+                  {{ breeder.description }}
+                </p>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+
+                  <span :class="breeder.available
+                      ? 'bg-green-100 text-green-700'
+                      : 'bg-red-100 text-red-700'" class="rounded-full px-3 py-1 text-xs font-bold">
+
+                    {{ breeder.available ? 'Available' : 'Currently Unavailable' }}
+
+                  </span>
+
+                  <button v-if="breeder.available" @click="contactBreeder(breeder)"
+                    class="rounded-xl bg-purple-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+                    Contact
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Breeder Footer -->
+
+        <div class="border-t bg-purple-700 p-4 text-center sm:p-5">
+
+          <button @click="showBreedersModal = false"
+            class="rounded-xl bg-white px-6 py-3 font-bold text-purple-700 transition hover:bg-pink-200">
+            Close
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- ORDER SUCCESS MODAL -->
+    <!-- ========================= -->
+
+    <div v-if="showSuccessModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-4"
+      @click.self="showSuccessModal = false">
+
+      <div class="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl">
+
+        <div class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-green-100 text-4xl text-green-600">
+          <span class="text-6xl text-green-500" aria-hidden="true">✓</span>
+        </div>
+
+        <h2 class="mt-5 text-3xl font-black text-purple-700">
+          Order Successfully!
+        </h2>
+
+        <p class="mt-3 text-gray-600">
+          Thank you for your order. Your payment has been received successfully.
+        </p>
+
+        <p class="mt-4 font-bold text-purple-700">
+          Order Total: ₱{{ lastOrderTotal }}
+        </p>
+
+        <button @click="showSuccessModal = false"
+          class="mt-6 w-full rounded-xl bg-purple-700 px-6 py-3 font-bold text-white hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+          Continue Shopping
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- ABOUT -->
+    <!-- ========================= -->
+
+    <section id="about" class="px-6 py-16 text-center">
+
+      <h2 class="text-4xl font-bold text-purple-700">
+        ABOUT US
+      </h2>
+
+      <p class="mx-auto mt-5 max-w-3xl text-gray-600 leading-8">
+        We provide products that help make your pets happy,
+        comfortable, healthy, and loved. From pet accessories
+        to everyday essentials, we make shopping for your pets
+        simple and enjoyable.
+      </p>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- ONLINE ORDER FAQs -->
+    <!-- ========================= -->
+
+    <section id="faq" class="bg-purple-100 px-4 py-14 sm:px-8 lg:px-16">
+
+      <div class="mx-auto max-w-7xl">
+
+        <div class="mb-10 text-center">
+
+          <h2
+            class="bg-clip-text text-transparent bg-[url(https://media2.giphy.com/media/xUOxeQkDWcfWGiTevu/source.gif)] bg-cover bg-center sm:text-6xl lg:text-6xl font-black text-purple-700">
+            ONLINE ORDER FAQs
+          </h2>
+
+          <p class="mt-3 font-semibold text-pink-500">
+            Everything you need to know about ordering online
+          </p>
+
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+          <div class="overflow-hidden rounded-3xl bg-white shadow-xl transition hover:-translate-y-2">
+
+            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=80" alt="Same day delivery FAQ" class="w-full object-cover" />
+
+            <div class="p-5">
+
+              <h3 class="text-xl font-bold text-purple-700">
+                Same-Day Delivery
+              </h3>
+
+              <p class="mt-2 text-gray-600">
+                Find out if your order qualifies for
+                same-day delivery and the available areas.
+              </p>
+
+              <button @click="openFaq(0)"
+                class="mt-4 rounded-xl bg-purple-700 px-5 py-3 font-bold text-white hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+                Read FAQ
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="overflow-hidden rounded-3xl bg-white shadow-xl transition hover:-translate-y-2">
+
+            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80" alt="Order lead time FAQ" class="w-full object-cover" />
+
+            <div class="p-5">
+
+              <h3 class="text-xl font-bold text-purple-700">
+                Order Lead Time
+              </h3>
+
+              <p class="mt-2 text-gray-600">
+                Learn how many working days it takes
+                for your order to be shipped.
+              </p>
+
+              <button @click="openFaq(1)"
+                class="mt-4 rounded-xl bg-purple-700 px-5 py-3 font-bold text-white hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+                Read FAQ
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="overflow-hidden rounded-3xl bg-white shadow-xl transition hover:-translate-y-2">
+
+            <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Payment options FAQ" class="w-full object-cover" />
+
+            <div class="p-5">
+
+              <h3 class="text-xl font-bold text-purple-700">
+                Payment Options
+              </h3>
+
+              <p class="mt-2 text-gray-600">
+                Check the available payment methods
+                for your online order.
+              </p>
+
+              <button @click="openFaq(2)"
+                class="mt-4 rounded-xl bg-purple-700 px-5 py-3 font-bold text-white hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+                Read FAQ
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div v-if="activeFaq !== null"
+          class="mx-auto mt-10 max-w-4xl rounded-3xl bg-purple-700 p-6 sm:p-10 text-white shadow-2xl">
+
+          <div class="flex items-start justify-between gap-4">
+
+            <div>
+
+              <h3 class="text-2xl sm:text-3xl font-bold">
+                {{ faqData[activeFaq].question }}
+              </h3>
+
+              <p class="mt-5 whitespace-pre-line leading-8 text-purple-50">
+                {{ faqData[activeFaq].answer }}
+              </p>
+
+            </div>
+
+            <button @click="activeFaq = null" class="rounded-full bg-white/20 px-4 py-2 text-xl hover:bg-white/30">
+              ×
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- TERMS AND CONDITIONS -->
+    <!-- ========================= -->
+
+    <section id="terms" class="px-4 py-12 sm:px-8 lg:px-16 bg-white">
+
+      <div
+        class="text-6xl font-bold bg-clip-text text-transparent bg-[url(https://media2.giphy.com/media/xUOxeQkDWcfWGiTevu/source.gif)] bg-cover bg-center flex justify-center p-10">
+        Terms and Conditions
+      </div>
+
+      <div class="mx-auto max-w-7xl">
+
+        <div class="overflow-hidden rounded-3xl shadow-2xl">
+
+          <img src="https://images.unsplash.com/photo-1611003228941-98852ba62227?auto=format&fit=crop&w=900&q=80" alt="Terms and Conditions" class="block h-auto w-full" />
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- CONTACT -->
+    <!-- ========================= -->
+
+    <section id="contact" class="px-6 py-16">
+
+      <div class="mx-auto max-w-3xl text-center">
+
+        <h2 class="text-4xl w-full font-bold text-purple-700">
+          CONTACT US
+        </h2>
+        <div class="flex justify-center">
+        <span class="text-5xl" aria-hidden="true">✉️</span>
+        </div>
+        <p class="mt-4 text-gray-600">
+          Have a question about your pet's order?
+          Send us a message.
+        </p>
+
+        <form @submit.prevent="submitContact" class="mt-8 space-y-4 text-left">
+
+          <input v-model="contact.name" type="text" placeholder="Your Name"
+            class="w-full rounded-xl border border-pink-200 px-5 py-4 outline-none focus:border-purple-700" required />
+
+          <input v-model="contact.email" type="email" placeholder="Your Email"
+            class="w-full rounded-xl border border-pink-200 px-5 py-4 outline-none focus:border-purple-700" required />
+
+          <textarea v-model="contact.message" rows="5" placeholder="Your Message"
+            class="w-full rounded-xl border border-pink-200 px-5 py-4 outline-none focus:border-purple-700"
+            required></textarea>
+
+          <button type="submit"
+            class="w-full rounded-xl bg-purple-700 px-6 py-4 font-bold text-white transition hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- CART NOTIFICATION -->
+    <!-- ========================= -->
+
+    <div v-if="cartMessage"
+      class="fixed bottom-5 right-5 z-50 rounded-xl bg-purple-700 px-6 py-4 font-bold text-white shadow-2xl">
+      {{ cartMessage }}
+    </div>
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer class="bg-purple-700 px-6 py-10 text-center text-white">
+
+      <h2 class="text-3xl font-bold">
+        DOGS WITH THE LOVES
+      </h2>
+
+      <p class="mt-3">
+        Happy Pets. Happier Homes.
+      </p>
+
+      <button @click="scrollToSection('terms')"
+        class="mt-5 rounded-xl bg-white/10 px-5 py-2 font-bold text-white transition hover:bg-gradient-to-r hover:from-purple-700 hover:to-pink-400">
+        Terms &amp; Conditions
+      </button>
+
+      <p class="mt-5 text-sm text-purple-200">
+        © 2026 Dogs With The Loves. All Rights Reserved.
+      </p>
+
+    </footer>
+
+  </div>
+
+  <!-- ========================= -->
+  <!-- VUE.JS -->
+  <!-- ========================= -->
+
+  <script>
+
+    let app = Vue.createApp({
+
+      data() {
+
+        return {
+
+          currentSlide: 0,
+          isPlaying: true,
+          timer: null,
+
+          slides: [
+            {
+              image: "https://i.pinimg.com/736x/72/0b/dc/720bdc0450f47c7a4fdac9de59fcd1bd.jpg",
+              alt: "Dogs and cats promotional banner"
+            },
+            {
+              image: "https://i.pinimg.com/736x/cd/97/2d/cd972d8b05b84e9fa76bf4b24c97767e.jpg",
+              alt: "Samoyed dog near roses"
+            },
+            {
+              image: "https://tse1.mm.bing.net/th/id/OIP.V6iM1KpJJqUubhPq7kVrqQHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+              alt: "Puppy promotional banner"
+            },
+            {
+              image: "https://i.pinimg.com/736x/db/7f/20/db7f201beed8f36f948d30effb8715c5.jpg",
+              alt: "Pet toys promotional banner"
+            },
+            {
+              image: "https://i.pinimg.com/736x/02/d0/b0/02d0b0b83963e0e8299a3cfc25d2da76.jpg",
+              alt: "Cute small mammal eating fruit"
+            }
+          ],
+
+          categories: [
+            "All Products",
+            "Pet Accessories",
+            "Dog Food",
+            "Pet Toys",
+            "Pet Care"
+          ],
+
+          selectedCategory: "All Products",
+
+          <!-- ========================= -->
+          <!-- BREEDERS DATA -->
+          <!-- ========================= -->
+
+          showBreedersModal: false,
+
+          breeders: [
+
+            {
+              name: "Happy Paws Kennel",
+              breed: "Golden Retriever",
+              location: "Quezon City, Philippines",
+              description: "Friendly and well-cared-for Golden Retrievers raised in a loving environment.",
+              available: true,
+              image: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80"
+            },
+
+            {
+              name: "Royal Paws Breeder",
+              breed: "Shih Tzu",
+              location: "Manila, Philippines",
+              description: "Healthy and playful Shih Tzu puppies suitable for loving family homes.",
+              available: true,
+              image: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80"
+            },
+
+            {
+              name: "Little Paws Home",
+              breed: "Pomeranian",
+              location: "Cebu, Philippines",
+              description: "Adorable Pomeranians raised with care and socialized around people.",
+              available: true,
+              image: "https://images.unsplash.com/photo-1611003228941-98852ba62227?auto=format&fit=crop&w=800&q=80"
+            },
+
+            {
+              name: "Paw Paradise",
+              breed: "French Bulldog",
+              location: "Davao City, Philippines",
+              description: "Quality French Bulldogs raised in a clean and comfortable environment.",
+              available: true,
+              image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80"
+            },
+
+            {
+              name: "Premium Pups PH",
+              breed: "Labrador Retriever",
+              location: "Laguna, Philippines",
+              description: "Playful Labrador puppies looking for responsible and loving families.",
+              available: true,
+              image: "https://tse1.mm.bing.net/th/id/OIP.EYZz187jOotYKlaRQUn4FAHaE8?r=0&pid=ImgDet&w=474&h=316&rs=1&o=7&rm=3"
+            },
+
+            {
+              name: "Cute Tails Kennel",
+              breed: "Poodle",
+              location: "Batangas, Philippines",
+              description: "Smart and affectionate Poodles raised with proper care and attention.",
+              available: false,
+              image: "https://www.petdrugsonline.co.uk/pet-advice/media_106b4cc3c76116f73fe42756595f594be574f72ec.jpg?width=750&format=jpg&optimize=medium"
+            }
+
+          ],
+
+          products: [
+
+            {
+              name: "DuvoPlus Car Seat Cover Black",
+              price: "3,699.00",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10324535DuvoPlusCarSeatCoverBlackA_500x.png?v=1744092738"
+            },
+
+            {
+              name: "Approved Kitty Scratch Post 8x7.5 Blue and Pink B123",
+              price: "680",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10246767BP-Approved-Kitty-Scratch-Post-8x7.5-Blue-and-Pink-B123-BACK_300x.jpg?v=1696392048"
+            },
+
+            {
+              name: "Marvel Avengers Kawaii Dog Leash Small",
+              price: "499",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/39142932_A_500x.jpg?v=1765331584"
+            },
+
+            {
+              name: "Pet Party Happy Birthday Cat Toy Set Yellow",
+              price: "179",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10345610B_300x.jpg?v=1770003868"
+            },
+
+            {
+              name: "Royal Canin Breed Health Nutrition Puppy Shih Tzu Dry Dog Food 500g",
+              price: "336",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/102801_4_f441f07e-b052-47ff-889a-db745a372e07_400x.jpg?v=1776139069"
+            },
+
+            {
+              name: "EzyDog X-Link Dog Harness Large Black",
+              price: "3,949",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/c4545af0aafc8f78fe0ccbe6536a412d_300x.png?v=1745809773"
+            },
+
+            {
+              name: "Brit Pate and Meat Venison Wet Dog Food 400g (2 cans)",
+              price: "336",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/products/10277209-Brit-Pate-Duck-Wet-Dog-Food-400g-front_500x.png?v=1647503236"
+            },
+
+            {
+              name: "Pet Play American Classic Milkshake Plush Dog Toy",
+              price: "699",
+              category: "Pet Toys",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10290956-Pet-Play-American-Classic-Milkshake-Plush-Dog-Toy-INFO_300x.png?v=1683536744"
+            },
+
+            {
+              name: "Marvel Avengers Captain America Pet Apparel Extra Smalls",
+              price: "399",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/39142889A_45d30e01-4965-49f4-8a42-f60b5f6ab9d0_500x.jpg?v=1765267836"
+            },
+
+            {
+              name: "Bite Me Are You Blind - Geometric Sensory Dog Toy",
+              price: "1,399",
+              category: "Pet Toys",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/8cf066c2f6454fc64f870d6aa600c40a_500x.png?v=1744014452"
+            },
+
+            {
+              name: "Talking Pet Next Words Locations Training Dog Toy",
+              price: "2,199",
+              category: "Pet Toys",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10333066TalkingPetNextWordsLocationsTrainingDogToyA_500x.png?v=1754540059"
+            },
+
+            {
+              name: "M-Pets Bunny Slippers Dog Toy",
+              price: "359",
+              category: "Pet Toys",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/39158232_M-Pets_Bunny_Slippers_Dog_Toy_500x.png?v=1790643736"
+            },
+
+            {
+              name: "Approved Bunny Moving Ear Plush Pet Toy Orange 1367",
+              price: "263",
+              category: "Pet Toys",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/PetExLogo-Adobe-32-10282179ORANGE-B_500x.png?v=1788493368"
+            },
+
+            {
+              name: "Approved Pig Plush Square Head with Rope Pet Toy Pink 1393",
+              price: "149",
+              category: "Pet Toys",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/39170416P_Approved_Pig_Plush_Square_Head_with_Rope_Pet_Toy_Pink_1393_500x.png?v=1790650873"
+            },
+
+            {
+              name: "Approved Knitted Toy with Paper Rattle Sound Dog Toy Yellow Orange 1547",
+              price: "159",
+              category: "Pet Toys",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10315946_Approved_Knitted_Toy_with_Paper_Rattle_Sound_Dog_Toy_Yellow_Orange_1547_500x.png?v=1790648210"
+            },
+
+            {
+              name: "Brit Premium by Nature Pork with Trachea Wet Dog Food 800g",
+              price: "215",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/products/10281696-Brit-Premium-by-Nature-Pork-with-Trachea-Wet-Dog-Food-800g-front_500x.png?v=1660895061"
+            },
+
+            {
+              name: "Approved Cat Scratch Wall Meow Fish 60x33x1.5 1290EzyDog X-Link Dog Harness Large Black",
+              price: "1,079",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10279657-Approved-Cat-Scratch-Wall-Meow-Fish-60x33x1.5-1290-BACK_400x.jpg?v=1696391716"
+            },
+
+            {
+              name: "Sleeky Chewy Snack Stick Bacon Dog",
+              price: "225",
+              category: "Dog Food",
+              image: "https://cdn.shopify.com/s/files/1/0386/4113/9843/files/0dbe6ba536a74d9088c4405341bcbf1b_tplv-o3syd03w52-origin-jpeg_medium.jpg?v=1749452931"
+            },
+
+            {
+              name: "The Fur Life Co. Odor Off 3-in-1 Pet Shampoo, Conditioner and Treatment 250ml",
+              price: "152",
+              category: "Pet Care",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10303296TheFurLifeOdorOff3-in-1PetShampoo_ConditionerandTreatment250mlA_500x.png?v=1720162068"
+            },
+
+            {
+              name: "Royal Canin Size Health Nutrition Adult Mini Wet Dog Food 85g (12 pouches)",
+              price: "765",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10271863A_ed7a5474-dbc4-48db-8649-4e0b7471a0d9_500x.png?v=1776142824"
+            },
+
+            {
+              name: "Bayopet Tick and Flea Dog Soap 90g",
+              price: "110",
+              category: "Pet Care",
+              image: "https://www.petexpress.com.ph/cdn/shop/products/10164498-2_300x.jpg?v=1619186213"
+            },
+
+            {
+              name: "The Fur Life Co. Tough'N'Tick Surface Cleaner Natural Pet Wipes 50s",
+              price: "99",
+              category: "Pet Care",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10329943-2_500x.png?v=1758870663"
+            },
+
+            {
+              name: "Approved Happy Cat Plush Cat Toy Blue 1077",
+              price: "175",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/PetExLogo-Adobe-8-10274329BLUE-B_300x.png?v=1788426522"
+            },
+
+            {
+              name: "EzyDog Zero Shock Dog Leash 25 inches Pink Camouflage",
+              price: "2,499",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/products/10256413-Ezydog-Zero-Shock-25-inches-Leash-Pink-Camou-a_500x.jpg?v=1617944641"
+            },
+
+            {
+              name: "Furmagic Pink Dog Shampoo 1000ml",
+              price: "649",
+              category: "Pet Care",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10234616FurmagicPinkDogShampoo1000mlB_300x.png?v=1746016412"
+            },
+
+            {
+              name: "Maxwell Real Meat Beef with Vegetable Wet Dog Food 375g (2 cans)",
+              price: "158",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10241146-Maxwell-Canned-Dog-Food-Beef-w-Vegetable-Wet-Cat-Food-375g-_2-cans_-c_77ff27b2-7895-4d4b-be56-33e6c978a1b9_500x.jpg?v=1701312128"
+            },
+
+            {
+              name: "Saint Roche Basics Sweet Love Scent Dog Shampoo 1000ml",
+              price: "349",
+              category: "Pet Care",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10244139SaintRocheBasicsSweetLoveScentDogShampoo1000ml_500x.png?v=1779939397"
+            },
+
+            {
+              name: "Royal Canin Size Health Nutrition Adult Medium 7+ Dry Dog Food 4kg",
+              price: "1,513",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/102908_4_400x.png?v=1776139069"
+            },
+
+            {
+              name: "Brightkins Tough and Tumble Large Gnome Treat Dispenser Dog Toy",
+              price: "1,399",
+              category: "Pet Toys",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10333091BrightkinsToughandTumbleLargeGnomeTreatDispenserDogToyB_500x.png?v=1754540054"
+            },
+
+            {
+              name: "Purina Friskies Adult with Beef and Vegetable Dry Dog Food 1kg",
+              price: "224",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/PetExLogo-10352101-A_500x.png?v=1780386601"
+            },
+
+            {
+              name: "Pet Express Pet Wipes Sakura Scent for Dogs and Cats 100s",
+              price: "99",
+              category: "Pet Care",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/PETWIPES_6_500x.jpg?v=1772247054"
+            },
+
+            {
+              name: "Approved Cat Scratch Post with Mushroom",
+              price: "1,879",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10285231-Approved-Cat-Scratch-Post-with-Mushroom-BACK_300x.jpg?v=1696391402"
+            },
+
+            {
+              name: "Pedigree Adult 5 Kinds Meat Wet Dog Food 400g (3 cans)",
+              price: "348",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/101642_2_0e964dcc-c9d7-4ddc-92d5-82c0587df060_500x.png?v=1776143173"
+            },
+
+            {
+              name: "Happy Life Shed Control Pet Shampoo and Conditioner Pouch 500ml",
+              price: "369",
+              category: "Pet Care",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10317327_Happy_Life_Shed_Control_Pet_Shampoo_and_Conditioner_Pouch_500ml_500x.png?v=1790642917"
+            },
+
+            {
+              name: "Approved Cat Condo SJ11 1312 Gray",
+              price: "4,999",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/products/10267095-Cat-Condo-SJ11-Gray-A_200x.jpg?v=1658804691"
+            },
+
+            {
+              name: "Brit Premium by Nature Adult Medium Breed Chicken Dry Dog Food 3kg",
+              price: "879",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/products/10281689-Brit-Premium-by-Nature-Adult-Medium-Breed-Chicken-3kg-front_500x.png?v=1660894157"
+            },
+
+            {
+              name: "Safe House Waterless Fresh Powder Scent Pet Shampoo 500ml",
+              price: "399",
+              category: "Pet Care",
+              image: "https://www.petexpress.com.ph/cdn/shop/files/10315212SafeHouseWaterlessFreshPowderScentPetShampoo500mlA_500x.png?v=1727247973"
+            },
+
+            {
+              name: "Approved Paw Scratch Post",
+              price: "680",
+              category: "Pet Accessories",
+              image: "https://www.petexpress.com.ph/cdn/shop/products/10236472-Paw-Scratch-post-B_200x.jpg?v=1618819815"
+            },
+
+            {
+              name: "Brit Premium by Nature Beef with Tripe Wet Dog Food 400g (2 cans)",
+              price: "224",
+              category: "Dog Food",
+              image: "https://www.petexpress.com.ph/cdn/shop/products/10260990-Brit-Premium-By-Nature-Beef-Tripe-Dog-Food-400g-_2-cans_--i_400x.jpg?v=1631762998"
+            }
+
+          ],
+
+          activeFaq: null,
+
+          faqData: [
+            {
+              question: "Can I avail same-day delivery for my orders?",
+              answer:
+                "Yes. Order through our website at www.dogsandthecityph.com on or before 3pm from Monday-Saturday.\n\nSame-day deliveries, however, are within Metro Manila only.\n\nThis is applicable for Grab, Lalamove, or any third party courier. Customer to shoulder the courier fee.\n\nPick up location is at Quezon Ave., QC."
+            },
+            {
+              question: "How long is the lead time of orders done in the website if not same-day delivery?",
+              answer:
+                "Within Metro Manila:\n3-5 working days upon ship out.\n\nOutside Metro Manila:\n5-7 working days upon ship out.\n\n* Shipped via Ninjavan. COD is also supported."
+            },
+            {
+              question: "What are the payment options?",
+              answer:
+                "GCash\n\nLYKA\n\nPayMaya\n\nBPI\n\nBDO\n\nUnionBank\n\nCredit Cards are also supported."
+            }
+          ],
+
+          cart: [],
+          cartMessage: "",
+          showCartModal: false,
+          showSuccessModal: false,
+          lastOrderTotal: "0.00",
+
+          contact: {
+            name: "",
+            email: "",
+            message: ""
+          }
+
+        };
+
+      },
+
+      computed: {
+
+        filteredProducts() {
+
+          if (this.selectedCategory === "All Products") {
+            return this.products;
+          }
+
+          return this.products.filter(
+            product => product.category === this.selectedCategory
+          );
+
+        },
+
+        cartTotal() {
+
+          return this.cart.reduce((total, item) => {
+
+            const price =
+              Number(String(item.price).replace(/[^0-9.]/g, "")) || 0;
+
+            return total + (price * item.quantity);
+
+          }, 0).toLocaleString("en-PH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+
+        }
+
+      },
+
+      mounted() {
+        this.startAutoplay();
+      },
+
+      beforeUnmount() {
+        this.stopAutoplay();
+      },
+
+      methods: {
+
+        next() {
+          this.currentSlide =
+            (this.currentSlide + 1) % this.slides.length;
+        },
+
+        previous() {
+          this.currentSlide =
+            (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+        },
+
+        goTo(index) {
+          this.currentSlide = index;
+        },
+
+        startAutoplay() {
+
+          this.stopAutoplay();
+
+          this.timer = setInterval(() => {
+
+            if (this.isPlaying) {
+              this.next();
+            }
+
+          }, 4500);
+
+        },
+
+        stopAutoplay() {
+
+          if (this.timer !== null) {
+            clearInterval(this.timer);
+            this.timer = null;
+          }
+
+        },
+
+        toggleAutoplay() {
+          this.isPlaying = !this.isPlaying;
+        },
+
+        scrollToSection(id) {
+
+          const element = document.getElementById(id);
+
+          if (element) {
+
+            element.scrollIntoView({
+              behavior: "smooth"
+            });
+
+          }
+
+        },
+
+        selectCategory(category) {
+
+          this.selectedCategory = category;
+          this.scrollToSection("products");
+
+        },
+
+        addToCart(product) {
+
+          const existingProduct = this.cart.find(
+            item => item.name === product.name
+          );
+
+          if (existingProduct) {
+
+            existingProduct.quantity += 1;
+
+          } else {
+
+            this.cart.push({
+              ...product,
+              quantity: 1
+            });
+
+          }
+
+          this.cartMessage =
+            product.name + " added to cart!";
+
+          setTimeout(() => {
+            this.cartMessage = "";
+          }, 2500);
+
+        },
+
+        increaseQuantity(index) {
+          this.cart[index].quantity += 1;
+        },
+
+        decreaseQuantity(index) {
+
+          if (this.cart[index].quantity > 1) {
+            this.cart[index].quantity -= 1;
+          } else {
+            this.removeFromCart(index);
+          }
+
+        },
+
+        removeFromCart(index) {
+          this.cart.splice(index, 1);
+        },
+
+        clearCart() {
+          this.cart = [];
+        },
+
+        payNow() {
+
+          if (this.cart.length === 0) {
+
+            this.cartMessage = "Your cart is empty!";
+
+            setTimeout(() => {
+              this.cartMessage = "";
+            }, 2500);
+
+            return;
+          }
+
+          this.lastOrderTotal = this.cartTotal;
+
+          this.showCartModal = false;
+          this.showSuccessModal = true;
+
+          this.cart = [];
+
+        },
+
+        <!-- ========================= -->
+        <!-- BREEDER CONTACT -->
+        <!-- ========================= -->
+
+        contactBreeder(breeder) {
+
+          this.showBreedersModal = false;
+
+          this.contact.message =
+            "Hello, I am interested in the " +
+            breeder.breed +
+            " from " +
+            breeder.name +
+            ".";
+
+          this.scrollToSection("contact");
+
+        },
+
+        openFaq(index) {
+
+          this.activeFaq = index;
+          this.scrollToSection("faq");
+
+        },
+
+        submitContact() {
+
+          alert(
+            "Thank you, " +
+            this.contact.name +
+            "! Your message has been received."
+          );
+
+          this.contact = {
+            name: "",
+            email: "",
+            message: ""
+          };
+
+        }
+
+      }
+
+    });
+
+    app.mount("#app");
+
+  </script>
+
+</body>
+
+</html>
