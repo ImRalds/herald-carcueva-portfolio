@@ -1,212 +1,478 @@
-@media(max-width:480px){
- .nav-links{gap:12px}
- .nav-links a:nth-child(3){display:none}
- .project-grid{grid-template-columns:1fr;gap:30px}
- .project-card:nth-child(even){margin-top:0}
- .project-art{aspect-ratio:1.25}
- footer{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
- .reveal{opacity:1;transform:none}
-}
-/* Blue galaxy theme */
-:root{--paper:#070b1f;--ink:#eef4ff;--muted:#a5b4d8;--line:#27345a;--lime:#79e6ff;--accent:#a9a3ff}
-body{background-color:#070b1f;background-image:radial-gradient(1.5px 1.5px at 8% 12%,#fff 48%,transparent 60%),radial-gradient(1px 1px at 23% 31%,#a8d8ff 48%,transparent 60%),radial-gradient(1.5px 1.5px at 46% 18%,#fff 48%,transparent 60%),radial-gradient(1px 1px at 67% 39%,#c5caff 48%,transparent 60%),radial-gradient(1.5px 1.5px at 91% 14%,#fff 48%,transparent 60%),radial-gradient(1px 1px at 14% 72%,#94caff 48%,transparent 60%),radial-gradient(1.5px 1.5px at 79% 81%,#fff 48%,transparent 60%),radial-gradient(ellipse at 78% 12%,#284a9b55 0,transparent 36%),radial-gradient(ellipse at 18% 58%,#33297844 0,transparent 38%),radial-gradient(ellipse at 82% 88%,#07557a33 0,transparent 42%),linear-gradient(145deg,#070b1f,#0a1432 52%,#071021);background-attachment:fixed}
-::selection{background:#79e6ff;color:#071021}
-header{border-color:#34416acc;background:#080e24dc}.nav-link:after{background:var(--lime)}
-.talk-button{border-color:#7ce8ff;color:#dffaff;box-shadow:0 0 18px #39c9ff1c}.talk-button:hover{background:#79e6ff;color:#071021;box-shadow:0 0 26px #39c9ff66}
-.status{background:#66e5ff;box-shadow:0 0 0 5px #54cfff24,0 0 20px #55dfff99}.outline{-webkit-text-stroke:1.5px #c2d5ff}.accent{color:#87eaff}
-.hero-art:before{content:"";position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle,#38b7ff35 0,#6456d929 42%,transparent 70%);filter:blur(18px)}
-.profile-photo{border-color:#0d1734;box-shadow:0 0 0 1px #91c9ff77,0 0 36px #28bfff55,0 24px 70px #0009}
-.orbit{border-color:#92bcff55}.orb-main{background:radial-gradient(circle at 30% 27%,#e2f5ff 0 4%,#8fbdff 18%,#6362d8 46%,#263a8e 72%,#111a4b);box-shadow:inset -24px -20px 42px #070b1f88,0 30px 80px #429eff44}.orb-small{background:radial-gradient(circle at 30% 30%,#d9fbff,#79e6ff 52%,#438edb)}.orb-blue{background:radial-gradient(circle at 30% 30%,#ecf7ff,#87aaff 56%,#5254bd)}
-section.work{border-color:var(--line)}.art-one{background:linear-gradient(145deg,#122553,#22478b 55%,#4479bf)}.shape-one{background:radial-gradient(circle at 34% 28%,#ecf8ff,#76caff 48%,#4051ae 78%);box-shadow:20px 30px 50px #07102188}.art-two{background:linear-gradient(145deg,#101d3f,#1e3e67 55%,#36758d)}.shape-two{background:linear-gradient(130deg,#dcecff,#91c6e4 55%,#537faa)}.art-three{background:linear-gradient(145deg,#161d53,#35428a 55%,#253c72)}.shape-three{background:repeating-radial-gradient(circle,#e8f4ff 0 2px,#718aff 3px 7px,#233b80 8px 11px)}.art-four{background:linear-gradient(145deg,#111b3a,#263867 55%,#294a70)}.shape-four{background:linear-gradient(135deg,#d9edff,#a9c8ef);border-color:#d3eaff;box-shadow:18px 24px 40px #02071977}
-.portfolio-art{background:radial-gradient(ellipse at 78% 20%,#5961cb99,transparent 48%),linear-gradient(135deg,#101e43,#142d52 55%,#0c3653)}.site-preview{border-color:#91c8ff3d;background:#0c1530;box-shadow:0 14px 34px #01061788}.site-preview-top{border-color:#26395d}.site-preview-dot{background:#ff7cba}.site-preview-dot:nth-child(2){background:#79e6ff}.site-preview-dot:nth-child(3){background:#a9a3ff}.preview-note,.preview-caption{color:#a5b4d8}.preview-photo{border-color:#b9ddff;box-shadow:0 10px 22px #1a9fff44}.project-label{border-color:#c1dcff44;background:#071328c9;color:#eaf5ff}
-.skills{background:#0b1430dd;border-color:var(--line)}.skills-title span{color:#8fb4ef}.skill-list li{border-color:#34446c;background:#0b1530aa;color:#e5eeff}.skill-list li:hover{background:#183e6a;border-color:#79e6ff}
-.contact-link{border-color:#6683b6}.contact-link:hover,.email:hover{color:#79e6ff;border-color:#79e6ff}footer{border-color:var(--line);color:#9aafd5}
-@media(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
-/* Green galaxy theme */
-:root{--paper:#06130f;--ink:#ecfff5;--muted:#a5c7b5;--line:#24483a;--lime:#a8ff78;--accent:#68edbd}
-body{background-color:#06130f;background-image:radial-gradient(1.5px 1.5px at 8% 12%,#eafff2 48%,transparent 60%),radial-gradient(1px 1px at 23% 31%,#a8ffc9 48%,transparent 60%),radial-gradient(1.5px 1.5px at 46% 18%,#fff 48%,transparent 60%),radial-gradient(1px 1px at 67% 39%,#a5ffd8 48%,transparent 60%),radial-gradient(1.5px 1.5px at 91% 14%,#fff 48%,transparent 60%),radial-gradient(1px 1px at 14% 72%,#afff9c 48%,transparent 60%),radial-gradient(1.5px 1.5px at 79% 81%,#eafff2 48%,transparent 60%),radial-gradient(ellipse at 78% 12%,#1d965d66 0,transparent 36%),radial-gradient(ellipse at 18% 58%,#257c5244 0,transparent 38%),radial-gradient(ellipse at 82% 88%,#087b6633 0,transparent 42%),linear-gradient(145deg,#06130f,#0a241b 52%,#071710);background-attachment:fixed}
-::selection{background:#a8ff78;color:#06130f}
-header{border-color:#355d4acc;background:#071a13e8}.nav-link:after{background:var(--lime)}
-.talk-button{border-color:#a8ff78;color:#e8fff0;box-shadow:0 0 18px #40ff981c}.talk-button:hover{background:#a8ff78;color:#06130f;box-shadow:0 0 26px #40ff9866}
-.status{background:#8dffb7;box-shadow:0 0 0 5px #54ff8c24,0 0 20px #55ff9f99}.outline{-webkit-text-stroke:1.5px #c3f9d5}.accent{color:#7af2bb}
-.hero-art:before{background:radial-gradient(circle,#38ff9f35 0,#47a97829 42%,transparent 70%)}
-.profile-photo{border-color:#0b2117;box-shadow:0 0 0 1px #91ffc177,0 0 36px #28ff9755,0 24px 70px #0009}
-.orbit{border-color:#92ffc055}.orb-main{background:radial-gradient(circle at 30% 27%,#e5ffeb 0 4%,#9affb6 18%,#42c886 46%,#147850 72%,#0a3c31);box-shadow:inset -24px -20px 42px #06130f88,0 30px 80px #42ff9e44}.orb-small{background:radial-gradient(circle at 30% 30%,#f0ffd9,#a8ff78 52%,#62bd58)}.orb-blue{background:radial-gradient(circle at 30% 30%,#ecfff7,#7fe8bc 56%,#328d72)}
-section.work{border-color:var(--line)}.art-one{background:linear-gradient(145deg,#123b2d,#1d684d 55%,#4a9e70)}.shape-one{background:radial-gradient(circle at 34% 28%,#effff0,#8cffb2 48%,#327e61 78%);box-shadow:20px 30px 50px #07171088}.art-two{background:linear-gradient(145deg,#102c24,#1e5543 55%,#367d70)}.shape-two{background:linear-gradient(130deg,#e4ffec,#9cddb9 55%,#478a70)}.art-three{background:linear-gradient(145deg,#15392d,#2f7357 55%,#255b47)}.shape-three{background:repeating-radial-gradient(circle,#eafff2 0 2px,#80dca4 3px 7px,#1f694d 8px 11px)}.art-four{background:linear-gradient(145deg,#10271f,#285840 55%,#396d50)}.shape-four{background:linear-gradient(135deg,#dfffea,#a4d9b6);border-color:#d3ffe2;box-shadow:18px 24px 40px #020f0977}
-.portfolio-art{background:radial-gradient(ellipse at 78% 20%,#3c9b6799,transparent 48%),linear-gradient(135deg,#102a20,#154332 55%,#0c4c3d)}.site-preview{border-color:#91ffc03d;background:#0b1b14;box-shadow:0 14px 34px #010a0588}.site-preview-top{border-color:#294c39}.site-preview-dot{background:#8dffb7}.site-preview-dot:nth-child(2){background:#a8ff78}.site-preview-dot:nth-child(3){background:#68edbd}.preview-note,.preview-caption{color:#a5c7b5}.preview-photo{border-color:#b9ffd0;box-shadow:0 10px 22px #1aff9f44}.project-label{border-color:#c1ffda44;background:#071b12c9;color:#edfff3}
-.skills{background:#0a1c14dd;border-color:var(--line)}.skills-title span{color:#9addb8}.skill-list li{border-color:#345842;background:#0b1c14aa;color:#e8fff0}.skill-list li:hover{background:#184b34;border-color:#a8ff78}
-.contact-link{border-color:#6ba889}.contact-link:hover,.email:hover{color:#a8ff78;border-color:#a8ff78}footer{border-color:var(--line);color:#a0c2af}
-@media(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
-</style>
-</head>
-<body>
-<header>
-  <nav class="page" aria-label="Main navigation">
-    <a class="logo" href="#home" aria-label="HERALD CARCUEVA SOBREVILLA, home">HCS<span>.</span></a>
-    <div class="nav-links">
-      <a class="nav-link" href="#home">Home</a>
-      <a class="nav-link" href="#projects">Projects</a>
-      <a class="nav-link" href="#skills">Skills</a>
-      <a class="nav-link" href="#contact">Contact</a>
-    </div>
-    <a class="talk-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=heraldsobrevilla41@gmail.com" target="_blank" rel="noreferrer">Let’s talk ↗</a>
-  </nav>
-</header>
 
-<main>
-  <section class="hero page" id="home">
-    <div class="hero-copy">
-      <p class="availability"><span class="status"></span>Available for select projects</p>
-      <h1>Building<br><span class="outline">for people</span><span class="accent">.</span></h1>
-      <div class="hero-bottom">
-        <p>Hey, I’m <strong style="color:var(--ink)">HERALD CARCUEVA SOBREVILLA</strong> — a developer shaping clear, considered digital experiences from first idea to final detail.</p>
-        <a class="explore" href="#projects">Explore my work <span>↓</span></a>
-      </div>
-    </div>
-        <div class="hero-art">
-      <img class="profile-photo" src="profile.png" alt="Portrait of HERALD CARCUEVA SOBREVILLA">
-    </div>
-    <span class="scroll-note">SCROLL TO EXPLORE&nbsp; ↓</span>
-  </section>
+<!DOCTYPE html>
+<html lang="en">
 
-  <section class="work page" id="projects">
-    <div class="section-head">
-      <div><p class="kicker">Selected work · 2023—26</p><h2 class="section-title">A few things<br>made with care.</h2></div>
-      <p class="section-intro">A selection of projects where useful ideas meet thoughtful design and dependable code.</p>
-    </div>
-    <div class="project-grid">
-          <a class="project-card reveal" href="https://github.com/ImRalds/herald-carcueva-portfolio" target="_blank" rel="noreferrer">
-        <div class="project-art portfolio-art" role="img" aria-label="Preview of Herald Carcueva Sobrevilla’s portfolio website">
-          <div class="site-preview">
-            <div class="site-preview-top"><span class="site-preview-dot"></span><span class="site-preview-dot"></span><span class="site-preview-dot"></span></div>
-            <div class="site-preview-content">
-              <div><span class="preview-initials">HCS.</span><p class="preview-note">PORTFOLIO · 2026</p><p class="preview-headline">Building<br>for people.</p><p class="preview-caption">Developer · Creative technologist</p></div>
-              <img class="preview-photo" src="profile.png" alt="">
-            </div>
-          </div>
-          <span class="project-label">Portfolio website</span>
-        </div>
-        <div class="project-meta"><div><h3>My Portfolio</h3><p>Personal site · HTML, CSS &amp; JavaScript</p></div><span class="project-arrow">↗</span></div>
-      </a>
-      <a class="project-card reveal" href="https://imralds.github.io/Food-Ordering-System/" target="_blank" rel="noreferrer">
-        <div class="project-art art-one" role="img" aria-label="SilinganFoods food ordering app preview">
-              <img class="project-photo" src="https://plus.unsplash.com/premium_photo-1695762436987-1cf827e5f1dd?w=1000&amp;auto=format&amp;fit=crop&amp;q=85" alt="Burgers featured on the SilinganFoods homepage" loading="lazy">
-    <span class="project-label">Food ordering</span>
-  </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Herald Carcueva - Personal Portfolio">
+    <title>Herald Carcueva | Portfolio</title>
 
-        <div class="project-meta"><div><h3>SilinganFoods</h3><p>Food ordering app · Vue.js, Tailwind CSS</p></div><span class="project-arrow">↗</span></div>
-      </a>
-      <a class="project-card reveal" href="https://imralds.github.io/herald-carcueva-portfolio/student-management-demo.html" target="_blank" rel="noreferrer">
-        <div class="project-art art-three" role="img" aria-label="Student Management System project preview">
-          <div style="position:absolute;inset:18px;padding:clamp(14px,2.5vw,28px);border:1px solid #b7ffcb35;border-radius:5px;background:linear-gradient(145deg,#0a1c14ed,#102d21e8);color:#effff4;box-shadow:0 14px 34px #010a0588">
-            <div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #b7ffcb2e"><span style="width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#a8ff78;color:#092016;font-weight:800">S</span><strong style="font:700 clamp(10px,1.4vw,16px) Manrope,sans-serif">Student Portal</strong><span style="margin-left:auto;font-size:9px;color:#a8ffb8">ADMIN</span></div>
-            <div style="margin-top:clamp(12px,2vw,22px);font-size:clamp(9px,1.2vw,13px);color:#a5c7b5">STUDENT DIRECTORY</div>
-            <div style="margin-top:10px;padding:10px;border-radius:4px;background:#ffffff0a;font-size:clamp(9px,1.2vw,13px)"><div style="display:flex;justify-content:space-between;color:#ecfff5"><span>Alex Morgan</span><span style="color:#a8ff78">Active</span></div><div style="margin-top:6px;color:#a5c7b5">Computer Science · Year 3</div></div>
-            <div style="margin-top:8px;padding:10px;border-radius:4px;background:#ffffff0a;font-size:clamp(9px,1.2vw,13px)"><div style="display:flex;justify-content:space-between;color:#ecfff5"><span>Jamie Rivera</span><span style="color:#a8ff78">Active</span></div><div style="margin-top:6px;color:#a5c7b5">Information Systems · Year 2</div></div>
-          </div>
-          <span class="project-label">Student management</span>
-        </div>
-        <div class="project-meta"><div><h3>Student Management System</h3><p>Student records and administration · Live demo</p></div><span class="project-arrow">↗</span></div>
-      </a>
-      <a class="project-card reveal" href="./dog-breeding.html" target="_blank" rel="noreferrer">
-        <div class="project-art art-two" role="img" aria-label="Dog shop and breeder directory preview">
-          <div style="position:absolute;inset:18px;padding:24px;border:1px solid #ffe3f144;border-radius:8px;background:linear-gradient(145deg,#411b36ed,#6c3153e8);color:#fff7fc">
-            <div style="font:700 14px Manrope,sans-serif;color:#ffc2e3">DOGS WITH THE LOVES</div>
-            <div style="margin-top:18px;font:800 28px Manrope,sans-serif">Made for<br>happy paws 🐾</div>
-            <div style="margin-top:12px;color:#f0c6dc;font-size:12px">Pet shop · breeder directory · Vue.js</div>
-          </div>
-          <span class="project-label">Pet shop</span>
-        </div>
-        <div class="project-meta"><div><h3>Dogs with the Loves</h3><p>Pet shop &amp; breeder directory · Vue.js</p></div><span class="project-arrow">↗</span></div>
-      </a>
-</div>
-  </section>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-  <section class="skills" id="skills">
-    <div class="page skills-layout">
-      <div class="reveal"><p class="kicker">Tools I reach for</p><h2 class="skills-title">Thoughtful<br>by design.<br><span>Built to last.</span></h2></div>
-      <div class="reveal">
-        <p class="skills-copy">From a quick prototype to a polished, responsive product, I enjoy bringing ideas to life with a curious mind and a practical toolkit.</p>
-        <ul class="skill-list" aria-label="Skills and technologies">
-          <li>HTML &amp; CSS</li><li>JavaScript</li><li>Vue.js</li><li>Tailwind CSS</li>
-          <li>Responsive UI</li><li>Accessibility</li><li>Prototyping</li><li>Git &amp; GitHub</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 
-  <section class="contact page" id="contact">
-    <div class="contact-layout reveal">
-      <div>
-        <p class="kicker">Have something in mind?</p>
-        <h2 class="contact-title">Let’s make<br>it <span class="accent">matter.</span></h2>
-        <a class="email contact-link" href="mailto:heraldsobrevilla41@gmail.com">heraldsobrevilla41@gmail.com ↗</a>
-      </div>
-      <div class="socials">
-        <a class="contact-link" href="https://github.com/yourusername" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="contact-link" href="https://linkedin.com/in/yourusername" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a class="contact-link" href="https://www.upwork.com/freelancers/~yourprofile" target="_blank" rel="noreferrer">Upwork ↗</a>
-      </div>
-    </div>
-  </section>
-</main>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<footer class="page">
-  <p>© <span id="year">2026</span> HERALD CARCUEVA SOBREVILLA. Made with care.</p>
-  <a href="#home">Back to top ↑</a>
-</footer>
-
-<script>
-  // Small pointer and scroll parallax, disabled on mobile and for reduced-motion users.
-  const art = document.querySelector(".hero-art");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let pointerX = 0;
-  let pointerY = 0;
-  let scrollOffset = 0;
-
-  function renderParallax() {
-    art.style.transform = `translate3d(${pointerX}px, calc(-46% + ${pointerY + scrollOffset}px), 0)`;
-  }
-
-  window.addEventListener("pointermove", (event) => {
-    if (reduceMotion.matches || window.innerWidth < 760) return;
-    pointerX = (event.clientX / window.innerWidth - 0.5) * -12;
-    pointerY = (event.clientY / window.innerHeight - 0.5) * -12;
-    renderParallax();
-  }, { passive: true });
-
-  window.addEventListener("scroll", () => {
-    if (reduceMotion.matches || window.innerWidth < 760) return;
-    scrollOffset = Math.min(window.scrollY * 0.035, 36);
-    renderParallax();
-  }, { passive: true });
-
-  // Fade content in as it enters the viewport. Keep content visible if unsupported.
-  const revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !reduceMotion.matches) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          currentObserver.unobserve(entry.target);
+    <style>
+        html {
+            scroll-behavior: smooth;
         }
-      });
-    }, { threshold: 0.12 });
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add("visible"));
-  }
 
-  document.querySelector("#year").textContent = new Date().getFullYear();
-</script>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        ::selection {
+            background: #6366f1;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-[#0b0b12] text-white">
+
+    <div id="app">
+
+        <!-- NAVIGATION -->
+        <header class="fixed top-0 left-0 w-full z-50 bg-[#0b0b12]/90 backdrop-blur-xl border-b border-white/10">
+            <nav class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+
+                <a href="#home" class="text-xl font-extrabold tracking-tight">
+                    HERALD<span class="text-indigo-500">.</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8 text-sm text-gray-300">
+                    <a v-for="item in navigation"
+                       :key="item.name"
+                       :href="item.link"
+                       class="hover:text-indigo-400 transition">
+                        {{ item.name }}
+                    </a>
+                </div>
+
+                <a href="#contact"
+                   class="hidden md:inline-block px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 transition text-sm font-semibold">
+                    Let's Talk
+                </a>
+
+                <button @click="mobileMenu = !mobileMenu"
+                        class="md:hidden text-2xl"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+            </nav>
+
+            <div v-if="mobileMenu"
+                 class="md:hidden bg-[#11111b] border-t border-white/10 px-6 py-5 space-y-4">
+                <a v-for="item in navigation"
+                   :key="item.name"
+                   :href="item.link"
+                   @click="mobileMenu = false"
+                   class="block text-gray-300 hover:text-indigo-400">
+                    {{ item.name }}
+                </a>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section id="home"
+                 class="min-h-screen flex items-center pt-24 px-6 lg:px-12">
+
+            <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-14 items-center">
+
+                <div>
+                    <p class="text-indigo-400 font-semibold tracking-widest uppercase text-sm mb-5">
+                        Welcome to my portfolio
+                    </p>
+
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight">
+                        Hi, I'm <span class="text-indigo-500">Herald</span>
+                        <br>
+                        Carcueva.
+                    </h1>
+
+                    <h2 class="text-xl md:text-2xl text-gray-300 mt-6 font-medium">
+                        Aspiring Web Developer
+                    </h2>
+
+                    <p class="text-gray-400 leading-8 mt-6 max-w-lg">
+                        I am passionate about creating modern, responsive,
+                        and user-friendly websites. I enjoy learning new
+                        technologies and turning ideas into reality through code.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mt-9">
+                        <a href="#projects"
+                           class="px-7 py-3.5 bg-indigo-600 hover:bg-indigo-500 rounded-full font-semibold transition">
+                            View My Projects
+                        </a>
+
+                        <a href="#contact"
+                           class="px-7 py-3.5 border border-white/20 hover:border-indigo-500 rounded-full transition">
+                            Contact Me
+                        </a>
+                    </div>
+
+                    <div class="flex gap-5 mt-10 text-gray-400 text-sm">
+                        <a href="https://github.com/ImRalds"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="hover:text-indigo-400 transition">
+                            GitHub ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96">
+
+                        <div class="absolute inset-0 bg-indigo-600/20 blur-3xl rounded-full"></div>
+
+                        <img src="assets/profile.png"
+                             alt="Herald Carcueva"
+                             class="relative w-full h-full object-cover rounded-3xl border border-white/10 shadow-2xl"
+                             @error="imageError = true">
+
+                        <div v-if="imageError"
+                             class="absolute inset-0 rounded-3xl bg-[#171725] flex items-center justify-center text-7xl font-bold text-indigo-400">
+                            H
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="py-28 px-6 lg:px-12 bg-[#10101a]">
+
+            <div class="max-w-7xl mx-auto">
+
+                <div class="text-center mb-16">
+                    <p class="text-indigo-400 uppercase tracking-widest text-sm font-semibold">
+                        Get to know me
+                    </p>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4">
+                        About <span class="text-indigo-500">Me</span>
+                    </h2>
+                </div>
+
+                <div class="max-w-3xl mx-auto text-center">
+                    <p class="text-gray-400 text-lg leading-9">
+                        Hello! I'm Herald Carcueva. I am an aspiring web developer
+                        who enjoys building websites and exploring different
+                        programming technologies.
+
+                        My goal is to continuously improve my development skills
+                        and create meaningful digital experiences.
+                    </p>
+
+                    <p class="text-gray-400 text-lg leading-9 mt-6">
+                        I believe that learning is a continuous process.
+                        Every project gives me an opportunity to improve,
+                        experiment, and discover something new.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="py-28 px-6 lg:px-12">
+
+            <div class="max-w-7xl mx-auto">
+
+                <div class="text-center mb-16">
+                    <p class="text-indigo-400 uppercase tracking-widest text-sm font-semibold">
+                        What I work with
+                    </p>
+
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4">
+                        My <span class="text-indigo-500">Skills</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+                    <div v-for="skill in skills"
+                         :key="skill.name"
+                         class="p-7 rounded-2xl bg-[#151520] border border-white/10 hover:border-indigo-500 hover:-translate-y-2 transition text-center">
+
+                        <div class="text-4xl mb-4">{{ skill.icon }}</div>
+
+                        <h3 class="font-bold text-lg">{{ skill.name }}</h3>
+
+                        <p class="text-gray-500 text-sm mt-2">
+                            {{ skill.description }}
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="py-28 px-6 lg:px-12 bg-[#10101a]">
+
+            <div class="max-w-7xl mx-auto">
+
+                <div class="text-center mb-16">
+                    <p class="text-indigo-400 uppercase tracking-widest text-sm font-semibold">
+                        My recent work
+                    </p>
+
+                    <h2 class="text-4xl md:text-5xl font-bold mt-4">
+                        Featured <span class="text-indigo-500">Projects</span>
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <article v-for="project in projects"
+                             :key="project.title"
+                             class="bg-[#171725] rounded-2xl overflow-hidden border border-white/10 hover:border-indigo-500 transition group">
+
+                        <div class="h-52 overflow-hidden bg-[#202033]">
+                            <img :src="project.image"
+                                 :alt="project.title"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+
+                        <div class="p-7">
+                            <h3 class="text-xl font-bold">
+                                {{ project.title }}
+                            </h3>
+
+                            <p class="text-gray-400 leading-7 mt-4 text-sm">
+                                {{ project.description }}
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mt-5">
+                                <span v-for="tech in project.technologies"
+                                      :key="tech"
+                                      class="text-xs px-3 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400">
+                                    {{ tech }}
+                                </span>
+                            </div>
+
+                            <a :href="project.link"
+                               class="inline-block mt-7 text-indigo-400 font-semibold hover:text-indigo-300 transition">
+                                View Project ↗
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="py-28 px-6 lg:px-12">
+
+            <div class="max-w-3xl mx-auto text-center">
+
+                <p class="text-indigo-400 uppercase tracking-widest text-sm font-semibold">
+                    Get in touch
+                </p>
+
+                <h2 class="text-4xl md:text-5xl font-bold mt-4">
+                    Let's Work <span class="text-indigo-500">Together</span>
+                </h2>
+
+                <p class="text-gray-400 mt-6 leading-8">
+                    Have a project, opportunity, or just want to connect?
+                    Feel free to send me a message.
+                </p>
+
+                <form @submit.prevent="sendMessage"
+                      class="mt-12 text-left space-y-5">
+
+                    <div>
+                        <label class="text-sm text-gray-300">Your Name</label>
+                        <input v-model="form.name"
+                               type="text"
+                               required
+                               placeholder="Enter your name"
+                               class="w-full mt-2 p-4 rounded-xl bg-[#171725] border border-white/10 focus:border-indigo-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-300">Your Email</label>
+                        <input v-model="form.email"
+                               type="email"
+                               required
+                               placeholder="Enter your email"
+                               class="w-full mt-2 p-4 rounded-xl bg-[#171725] border border-white/10 focus:border-indigo-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="text-sm text-gray-300">Message</label>
+                        <textarea v-model="form.message"
+                                  required
+                                  rows="5"
+                                  placeholder="Write your message..."
+                                  class="w-full mt-2 p-4 rounded-xl bg-[#171725] border border-white/10 focus:border-indigo-500 outline-none resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold transition">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-8 px-6 border-t border-white/10 bg-[#10101a]">
+
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+
+                <a href="#home" class="text-xl font-extrabold">
+                    HERALD<span class="text-indigo-500">.</span>
+                </a>
+
+                <p class="text-gray-500 text-sm text-center">
+                    © {{ new Date().getFullYear() }} Herald Carcueva. All rights reserved.
+                </p>
+
+                <a href="https://github.com/ImRalds"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="text-gray-400 hover:text-indigo-400 text-sm">
+                    GitHub ↗
+                </a>
+
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- VUE APPLICATION -->
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+
+            data() {
+                return {
+                    mobileMenu: false,
+                    imageError: false,
+
+                    navigation: [
+                        { name: 'Home', link: '#home' },
+                        { name: 'About', link: '#about' },
+                        { name: 'Skills', link: '#skills' },
+                        { name: 'Projects', link: '#projects' },
+                        { name: 'Contact', link: '#contact' }
+                    ],
+
+                    skills: [
+                        {
+                            name: 'HTML',
+                            icon: '🌐',
+                            description: 'Web Structure'
+                        },
+                        {
+                            name: 'CSS',
+                            icon: '🎨',
+                            description: 'Web Styling'
+                        },
+                        {
+                            name: 'JavaScript',
+                            icon: '⚡',
+                            description: 'Web Interactivity'
+                        },
+                        {
+                            name: 'Vue.js',
+                            icon: '💚',
+                            description: 'Frontend Framework'
+                        },
+                        {
+                            name: 'Tailwind CSS',
+                            icon: '💨',
+                            description: 'Utility-first CSS'
+                        },
+                        {
+                            name: 'Node.js',
+                            icon: '🟢',
+                            description: 'Backend Development'
+                        },
+                        {
+                            name: 'Express.js',
+                            icon: '🚀',
+                            description: 'Web Framework'
+                        },
+                        {
+                            name: 'SQLite',
+                            icon: '🗄️',
+                            description: 'Database'
+                        }
+                    ],
+
+                    projects: [
+                        {
+                            title: 'Dog Breeding Website',
+                            description: 'A website project focused on dog breeding information and management.',
+                            image: 'assets/dog-breeding.png',
+                            technologies: ['HTML', 'CSS', 'JavaScript'],
+                            link: 'dog-breeding.html'
+                        },
+                        {
+                            title: 'Student Management System',
+                            description: 'A student management project for organizing and managing student information.',
+                            image: 'assets/student-management.png',
+                            technologies: ['HTML', 'JavaScript', 'Node.js'],
+                            link: 'student-management-demo.html'
+                        },
+                        {
+                            title: 'Personal Portfolio',
+                            description: 'My personal portfolio showcasing my skills, experience, and development projects.',
+                            image: 'assets/profile.png',
+                            technologies: ['Vue.js', 'Tailwind CSS'],
+                            link: '#home'
+                        }
+                    ],
+
+                    form: {
+                        name: '',
+                        email: '',
+                        message: ''
+                    }
+                };
+            },
+
+            methods: {
+                sendMessage() {
+                    const subject = encodeURIComponent(
+                        'Portfolio Contact from ' + this.form.name
+                    );
+
+                    const body = encodeURIComponent(
+                        'Name: ' + this.form.name +
+                        '\nEmail: ' + this.form.email +
+                        '\n\nMessage:\n' + this.form.message
+                    );
+
+                    // Replace with your actual email address
+                    window.location.href =
+                        'mailto:YOUR_EMAIL@example.com?subject=' +
+                        subject + '&body=' + body;
+                }
+            }
+
+        }).mount('#app');
+    </script>
+
 </body>
 </html>
-
-
-
-
-
-
